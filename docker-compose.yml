@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: ../Dockerfile.server
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - JWT_SECRET=change-me-in-production
+      - ENV=development
+
+  client:
+    build:
+      context: ./client
+      dockerfile: ../Dockerfile.client
+    ports:
+      - "3000:3000"
+    environment:
+      - API_BASE=http://server:8080
+      - WS_BASE=ws://localhost:8080/ws # Browser needs localhost to hit host machine port
+    depends_on:
+      - server
