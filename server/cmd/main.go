@@ -5,10 +5,10 @@ import (
 	"log"
 
 	"github.com/gin-gonic/gin"
-	"github.com/squall-chua/go-rtc-mesh/server/internal/auth"
-	"github.com/squall-chua/go-rtc-mesh/server/internal/config"
-	"github.com/squall-chua/go-rtc-mesh/server/internal/handlers"
-	"github.com/squall-chua/go-rtc-mesh/server/internal/hub"
+	"github.com/squall-chua/pulsemesh/server/internal/auth"
+	"github.com/squall-chua/pulsemesh/server/internal/config"
+	"github.com/squall-chua/pulsemesh/server/internal/handlers"
+	"github.com/squall-chua/pulsemesh/server/internal/hub"
 )
 
 func main() {

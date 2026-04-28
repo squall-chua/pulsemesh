@@ -7,10 +7,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	"github.com/gorilla/websocket"
-	"github.com/squall-chua/go-rtc-mesh/server/internal/auth"
-	"github.com/squall-chua/go-rtc-mesh/server/internal/config"
-	"github.com/squall-chua/go-rtc-mesh/server/internal/hub"
-	"github.com/squall-chua/go-rtc-mesh/server/internal/signaling"
+	"github.com/squall-chua/pulsemesh/server/internal/auth"
+	"github.com/squall-chua/pulsemesh/server/internal/config"
+	"github.com/squall-chua/pulsemesh/server/internal/hub"
+	"github.com/squall-chua/pulsemesh/server/internal/signaling"
 )
 
 var upgrader = websocket.Upgrader{

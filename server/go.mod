@@ -1,4 +1,4 @@
-module github.com/squall-chua/go-rtc-mesh/server
+module github.com/squall-chua/pulsemesh/server
 
 go 1.25.1
 

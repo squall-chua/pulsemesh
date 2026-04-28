@@ -5,8 +5,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"github.com/squall-chua/go-rtc-mesh/server/internal/auth"
-	"github.com/squall-chua/go-rtc-mesh/server/internal/config"
+	"github.com/squall-chua/pulsemesh/server/internal/auth"
+	"github.com/squall-chua/pulsemesh/server/internal/config"
 )
 
 type AuthRequest struct {

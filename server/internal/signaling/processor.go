@@ -3,7 +3,7 @@ package signaling
 import (
 	"log"
 
-	"github.com/squall-chua/go-rtc-mesh/server/internal/hub"
+	"github.com/squall-chua/pulsemesh/server/internal/hub"
 )
 
 func ProcessMessage(h *hub.Hub, p *hub.Peer, msg SignalMessage) {

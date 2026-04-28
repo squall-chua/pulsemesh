@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/squall-chua/go-rtc-mesh/server/internal/config"
+	"github.com/squall-chua/pulsemesh/server/internal/config"
 )
 
 func AuthMiddleware(cfg *config.Config) gin.HandlerFunc {

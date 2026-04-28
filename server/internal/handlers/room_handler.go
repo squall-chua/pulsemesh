@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"github.com/squall-chua/go-rtc-mesh/server/internal/hub"
+	"github.com/squall-chua/pulsemesh/server/internal/hub"
 )
 
 func CreateRoomHandler(h *hub.Hub) gin.HandlerFunc {
