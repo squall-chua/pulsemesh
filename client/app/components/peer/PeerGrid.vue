@@ -1,5 +1,5 @@
 <template>
-  <div class="peer-grid" :class="gridClass">
+  <div class="mesh-video-grid" :class="`peers-${totalCount}`">
     <PeerVideo 
       :stream="localStream" 
       :username="localUsername" 
@@ -26,27 +26,45 @@ const props = defineProps<{
   peers: PeerState[]
 }>()
 
-const gridClass = computed(() => {
-  const total = props.peers.length + 1
-  if (total === 1) return 'grid-cols-1'
-  if (total === 2) return 'grid-cols-1 md:grid-cols-2'
-  if (total <= 4) return 'grid-cols-2'
-  return 'grid-cols-2 lg:grid-cols-3'
-})
+const totalCount = computed(() => props.peers.length + 1)
 </script>
 
 <style scoped>
-.peer-grid {
+.mesh-video-grid {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--ui-gap);
   width: 100%;
+  max-width: 1400px;
+  height: 100%;
+  padding: var(--ui-padding);
+  align-content: center;
+  justify-content: center;
 }
-.grid-cols-1 { grid-template-columns: 1fr; }
-@media (min-width: 768px) {
-  .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
-}
-.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 1024px) {
-  .lg\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* Dynamic Grid Layouts */
+.peers-1 { grid-template-columns: 1fr; max-width: 800px; aspect-ratio: 16/9; }
+.peers-2 { grid-template-columns: repeat(2, 1fr); aspect-ratio: 16/9; }
+.peers-3, .peers-4 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+.peers-5, .peers-6 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); }
+
+@media (max-width: 768px) {
+  .mesh-video-grid {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto !important;
+    aspect-ratio: auto !important;
+    height: auto !important;
+    min-height: 100%;
+    overflow-y: auto;
+    align-content: start;
+    padding-top: 5.5rem; /* Increased for breathing room */
+    padding-bottom: 7rem;
+    gap: 1rem;
+  }
+  
+  .mesh-video-grid > * {
+    aspect-ratio: 4/3 !important;
+    min-height: 220px;
+    height: auto !important;
+  }
 }
 </style>

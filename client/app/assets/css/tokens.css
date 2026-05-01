@@ -1,39 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
+
 :root {
-  /* Colors - Premium Dark Mode (Slate & Emerald) */
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --bg-tertiary: #334155;
+  /* Colors - Vibrant Dark Mesh (Slate & Azure) */
+  --bg-app: #020617;        /* Zinc 950 */
+  --bg-card: #0f172a;       /* Slate 900 */
+  --bg-surface: #1e293b;    /* Slate 800 */
+  --bg-elevated: #334155;   /* Slate 700 */
   
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
+  --text-main: #f8fafc;     /* Slate 50 */
+  --text-dim: #cbd5e1;      /* Slate 300 */
+  --text-muted: #64748b;    /* Slate 500 */
+  
+  --brand-primary: #3b82f6; /* Blue 500 */
+  --brand-secondary: #60a5fa; /* Blue 400 */
+  --brand-glow: rgba(59, 130, 246, 0.15);
+  
+  --danger: #ef4444;        /* Red 500 */
+  --success: #22c55e;       /* Green 500 */
+  --warning: #f59e0b;       /* Amber 500 */
+  
+  /* Compact Design Tokens */
+  --ui-padding: 0.75rem;
+  --ui-gap: 0.5rem;
+  --ui-radius: 12px;
+  
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Shared Transitions */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration: 200ms;
+}
+
+[data-theme="light"] {
+  --bg-app: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-surface: #f1f5f9;
+  --bg-elevated: #e2e8f0;
+  
+  --text-main: #0f172a;
+  --text-dim: #334155;
   --text-muted: #64748b;
   
-  --accent-primary: #10b981; /* Emerald */
-  --accent-secondary: #059669;
-  --accent-glow: rgba(16, 185, 129, 0.2);
-  
-  --danger: #ef4444;
-  --warning: #f59e0b;
-  --info: #3b82f6;
-  
-  /* Spacing */
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  
-  /* Borders & Shadows */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 1rem;
-  --radius-full: 9999px;
-  
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  
-  /* Transitions */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --brand-glow: rgba(59, 130, 246, 0.08);
 }

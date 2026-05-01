@@ -9,6 +9,8 @@ import (
 	"github.com/squall-chua/pulsemesh/server/internal/config"
 	"github.com/squall-chua/pulsemesh/server/internal/handlers"
 	"github.com/squall-chua/pulsemesh/server/internal/hub"
+	"gorm.io/driver/sqlite"
+	"gorm.io/gorm"
 )
 
 func main() {
@@ -41,7 +43,20 @@ func main() {
 		c.Next()
 	})
 
-	h := hub.NewHub()
+	var store hub.RoomStore
+	if cfg.DBType == "sqlite" {
+		db, err := gorm.Open(sqlite.Open(cfg.DBDSN), &gorm.Config{})
+		if err != nil {
+			log.Fatalf("Failed to connect to database: %v", err)
+		}
+		store = hub.NewGormStore(db)
+		log.Printf("Using SQLite persistence with DSN: %s", cfg.DBDSN)
+	} else {
+		store = hub.NewMemoryStore()
+		log.Println("Using In-Memory persistence")
+	}
+
+	h := hub.NewHub(store)
 
 	// Public routes
 	router.POST("/auth/register", handlers.RegisterHandler(cfg))

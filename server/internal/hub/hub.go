@@ -1,49 +1,30 @@
 package hub
 
-import (
-	"sync"
-)
-
 type Hub struct {
-	Rooms map[string]*Room
-	mu    sync.RWMutex
+	store RoomStore
 }
 
-func NewHub() *Hub {
+func NewHub(store RoomStore) *Hub {
 	return &Hub{
-		Rooms: make(map[string]*Room),
+		store: store,
 	}
 }
 
 func (h *Hub) GetRoom(id string) *Room {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	return h.Rooms[id]
+	room, _ := h.store.GetRoom(id)
+	return room
 }
 
 func (h *Hub) CreateRoom(id string) *Room {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	if room, ok := h.Rooms[id]; ok {
-		return room
-	}
-	room := NewRoom(id)
-	h.Rooms[id] = room
+	room, _ := h.store.CreateRoom(id)
 	return room
 }
 
 func (h *Hub) RemoveRoom(id string) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	delete(h.Rooms, id)
+	h.store.RemoveRoom(id)
 }
 
 func (h *Hub) ListRooms() []*Room {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	rooms := make([]*Room, 0, len(h.Rooms))
-	for _, r := range h.Rooms {
-		rooms = append(rooms, r)
-	}
+	rooms, _ := h.store.ListRooms()
 	return rooms
 }

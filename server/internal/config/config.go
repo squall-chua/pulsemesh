@@ -11,6 +11,8 @@ type Config struct {
 	Port      string
 	JWTSecret string
 	Env       string
+	DBType    string
+	DBDSN     string
 }
 
 func LoadConfig() *Config {
@@ -22,6 +24,8 @@ func LoadConfig() *Config {
 		Port:      getEnv("PORT", "8080"),
 		JWTSecret: getEnv("JWT_SECRET", "pulsemesh-secret-key-change-this"),
 		Env:       getEnv("ENV", "development"),
+		DBType:    getEnv("DB_TYPE", "memory"), // "memory" or "sqlite"
+		DBDSN:     getEnv("DB_DSN", "pulsemesh.db"),
 	}
 }
 

@@ -1,21 +1,28 @@
 <template>
-  <div class="peer-video-container card p-0 overflow-hidden relative">
+  <div class="peer-frame glass-card animate-fade-in" :class="{ 'is-local': isLocal, 'is-failed': connectionState === 'failed' }">
     <video
       ref="videoRef"
       autoplay
       playsinline
-      class="w-full h-full object-cover"
+      class="peer-video"
       :class="{ 'mirror': isLocal }"
       :muted="isLocal"
     ></video>
     
-    <div class="absolute bottom-md left-md px-sm py-xs bg-black/50 backdrop-blur-sm rounded-md text-xs font-medium flex items-center gap-xs">
-      <span class="w-2 h-2 rounded-full" :class="stateColor"></span>
-      {{ username }} {{ isLocal ? '(You)' : '' }}
-    </div>
+    <div class="video-overlay">
+      <div class="peer-label">
+        <span class="status-indicator" :class="connectionState"></span>
+        <span class="name">{{ username }} {{ isLocal ? '(You)' : '' }}</span>
+      </div>
 
-    <div v-if="connectionState === 'failed'" class="absolute inset-0 flex items-center justify-center bg-danger/20 backdrop-blur-sm">
-      <p class="text-xs font-bold">Connection Failed</p>
+      <div v-if="connectionState === 'connecting'" class="video-loading">
+        <div class="pulse-ring"></div>
+      </div>
+
+      <div v-if="connectionState === 'failed'" class="error-overlay">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        <span>Link Severed</span>
+      </div>
     </div>
   </div>
 </template>
@@ -25,7 +32,7 @@ const props = defineProps<{
   stream: MediaStream | null
   username: string
   isLocal?: boolean
-  connectionState?: RTCIceConnectionState
+  connectionState?: string
 }>()
 
 const videoRef = ref<HTMLVideoElement | null>(null)
@@ -35,34 +42,110 @@ watch(() => props.stream, (newStream) => {
     videoRef.value.srcObject = newStream
   }
 }, { immediate: true })
-
-const stateColor = computed(() => {
-  switch (props.connectionState) {
-    case 'connected': return 'bg-accent-primary'
-    case 'connecting': return 'bg-warning'
-    case 'failed': return 'bg-danger'
-    default: return 'bg-text-muted'
-  }
-})
 </script>
 
 <style scoped>
-.peer-video-container {
-  aspect-ratio: 16/9;
+.peer-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-app);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
+.peer-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s var(--ease);
+}
+
 .mirror {
   transform: scaleX(-1);
 }
-.bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
-.backdrop-blur-sm { backdrop-filter: blur(4px); }
-.p-0 { padding: 0; }
-.overflow-hidden { overflow: hidden; }
-.relative { position: relative; }
-.absolute { position: absolute; }
-.bottom-md { bottom: var(--space-md); }
-.left-md { left: var(--space-md); }
-.px-sm { padding-left: var(--space-sm); padding-right: var(--space-sm); }
-.py-xs { padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
-.inset-0 { top: 0; left: 0; right: 0; bottom: 0; }
-.bg-danger\/20 { background-color: rgba(239, 68, 68, 0.2); }
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 40%);
+}
+
+.peer-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--ui-radius);
+  width: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.status-indicator.connected { background: var(--success); box-shadow: 0 0 8px var(--success); }
+.status-indicator.connecting { background: var(--warning); }
+.status-indicator.failed { background: var(--danger); }
+
+.name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+}
+
+.video-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulse-ring {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--brand-primary);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite var(--ease);
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.error-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(239, 68, 68, 0.15);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--danger);
+}
+
+.error-overlay span {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
 </style>
