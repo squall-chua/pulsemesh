@@ -1,10 +1,10 @@
 # PulseMesh — Full-Mesh WebRTC
 
-PulseMesh is a robust, small-scale WebRTC implementation featuring a full-mesh topology. Every peer connects directly to every other peer, ensuring low latency and privacy for media exchange.
+PulseMesh is a high-performance, premium WebRTC platform featuring a **full-mesh topology**. It provides an immersive, low-latency collaboration environment where every peer connects directly to every other peer, ensuring that media (Video/Audio) and data (Chat) remain private and efficient.
 
 ## 🏗️ Architecture
 
-PulseMesh uses a **Signaling-mediated Full-Mesh** architecture. The signaling server (Go) orchestrates the connection process, while media (Video/Audio) and Data (Chat) flow directly between peers once the handshake is established.
+PulseMesh follows a **Signaling-mediated P2P Mesh** architecture. While the Go server handles signaling and room management, all intensive media and data traffic is distributed directly between participant browsers.
 
 ### System Diagram
 
@@ -12,6 +12,7 @@ PulseMesh uses a **Signaling-mediated Full-Mesh** architecture. The signaling se
 graph TD
     subgraph "Signaling Layer (Hub)"
         S[Go Signaling Server]
+        DB[(SQL DB / GORM)]
     end
 
     subgraph "Peer Layer (Mesh)"
@@ -20,6 +21,7 @@ graph TD
         PC[Nuxt Client C]
     end
 
+    S <--> DB
     PA <-->|WebSocket| S
     PB <-->|WebSocket| S
     PC <-->|WebSocket| S
@@ -31,7 +33,7 @@ graph TD
 
 ### Full-Mesh Handshake Flow
 
-The following sequence diagram illustrates how a new peer (B) establishes a direct mesh connection with an existing peer (A).
+The following sequence illustrates a new peer (B) establishing direct mesh links with an existing peer (A) after gaining room access.
 
 ```mermaid
 sequenceDiagram
@@ -42,14 +44,14 @@ sequenceDiagram
     B->>S: WebSocket Connect
     B->>S: { type: "join", roomId: "..." }
     
-    Note over A,B: If B is anonymous
+    Note over A,B: Access Control
     S->>A: { type: "join-request", from: B }
     A->>S: { type: "join-approved", to: B }
     S->>B: { type: "join-approved" }
 
     S->>B: { type: "room-state", peers: [A] }
     
-    Note over A,B: Mesh Negotiation
+    Note over A,B: Mesh Negotiation (P2P Relay)
     A->>S: { type: "offer", to: B, payload: SDP }
     S->>B: { type: "offer", from: A, payload: SDP }
     B->>S: { type: "answer", to: A, payload: SDP }
@@ -58,7 +60,7 @@ sequenceDiagram
     A-->>B: ICE Candidates (Trickle)
     B-->>A: ICE Candidates (Trickle)
     
-    Note over A,B: P2P Connection Established
+    Note over A,B: P2P Mesh Established
 ```
 
 ## 🛠️ Tech Stack
@@ -66,51 +68,50 @@ sequenceDiagram
 ### Backend (Go Signaling Server)
 
 - **Runtime**: Go 1.25+
-- **Router**: Gin (REST API for room listing and creation)
-- **WebSockets**: Gorilla WebSocket (Real-time signaling relay)
-- **Auth**: JWT (Session-based identity)
-- **State**: Thread-safe in-memory Hub (No database required)
+- **Framework**: Gin (REST + WebSockets)
+- **Persistence**: **GORM** (Supports SQLite, PostgreSQL, MySQL)
+- **Auth**: JWT-based session security
+- **Concurrency**: High-performance thread-safe Hub architecture
 
 ### Frontend (Nuxt 4 Client)
 
-- **Framework**: Nuxt 4 (with Vue 3)
-- **State**: Pinia (Reactive WebRTC peer and stream management)
-- **Utilities**: VueUse (Local media management)
-- **Styling**: Vanilla CSS (Premium dark design system)
-- **WebRTC**: Native browser APIs with STUN (Google)
+- **Framework**: Nuxt 4 (Vue 3)
+- **Design System**: **PulseVibe UI** (Custom Glassmorphism, DM Sans Typography)
+- **State**: Pinia (Reactive Peer Management)
+- **Responsiveness**: Mobile-first grid architecture with retractable sidebars
+- **WebRTC**: Native browser APIs with STUN/ICE trickle support
 
-## 📡 Protocols & Messaging
+## 📡 Key Features
 
-### Signaling Types
+### 💾 Persistent Workspaces
 
-| Message Type | Direction | Description |
-|--------------|-----------|-------------|
-| `join-request` | Client -> Server | Anonymous peer requests entry approval |
-| `join-approved` | Server -> Client | Approval message for anonymous joins |
-| `peer-joined` | Server -> Client | Broadcast to notify room of a new member |
-| `offer` | P2P (Relay) | WebRTC SDP Offer |
-| `answer` | P2P (Relay) | WebRTC SDP Answer |
-| `ice-candidate` | P2P (Relay) | ICE Candidate for NAT traversal |
-| `room-state` | Server -> Client | Initial list of peers for the full-mesh |
+PulseMesh now supports persistent room management. Room metadata, including access lists and creator details, are stored in a SQL backend (SQLite by default), allowing workspaces to persist across server restarts.
 
-### P2P Data Channel
+### 🎨 Immersive Design
 
-PulseMesh chat messages **never touch the server**. They are transmitted as JSON payloads over `RTCDataChannel` with the following schema:
+- **Retractable Chat**: A smooth, sliding side panel for desktop and a full-screen drawer for mobile.
+- **Dynamic Peer Grid**: Intelligently scales from single-view to high-density grids.
+- **Floating Controls**: Minimalist, high-performance control bar for media management.
+- **Approval Workflow**: Integrated modal system for workspace owners to manage access requests in real-time.
 
-```json
-{
-  "username": "developer",
-  "text": "Hello mesh!",
-  "timestamp": 1678901234
-}
-```
+### 🔒 Secure P2P Data
+
+Chat messages never touch the server. They are transmitted as encrypted JSON payloads directly over `RTCDataChannel`.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
 - Go 1.25+
-- Node.js 20+
+- Node.js 22+
+
+### Configuration
+
+The server can be configured via environment variables:
+
+- `DB_TYPE`: `sqlite` (default) or `postgres`
+- `DB_DSN`: `pulsemesh.db` (default) or connection string
+- `JWT_SECRET`: Secret key for session tokens
 
 ### Manual Setup
 

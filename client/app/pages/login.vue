@@ -69,7 +69,7 @@ const handleLogin = async () => {
 }
 
 definePageMeta({
-  layout: 'blank'
+  layout: false
 })
 </script>
 

@@ -205,7 +205,7 @@ onUnmounted(() => {
 })
 
 definePageMeta({
-  layout: 'blank'
+  layout: false
 })
 </script>
 
